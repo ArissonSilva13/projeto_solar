@@ -1,139 +1,165 @@
-SolarTrack v2.1 - Enterprise Solar Intelligence
+☀️ SolarTrack — Sistema de Monitoramento e Simulação de Energia Solar
+O SolarTrack é uma aplicação desenvolvida em Python para simular a produção e o consumo de energia solar, acompanhar indicadores de desempenho e apoiar a análise de resultados de um sistema fotovoltaico.
 
-Visão Geral
+O projeto possui um painel web construído com Streamlit e uma API independente desenvolvida com FastAPI. A interface reúne ferramentas de simulação, relatórios, exportação de dados, gerenciamento de usuários, alertas e configurações administrativas.
+Observação: parte das informações exibidas nos relatórios e no histórico é gerada por funções de simulação/dados demonstrativos. Os resultados não devem ser interpretados como medições reais de uma instalação fotovoltaica sem integração com uma fonte de dados real.
 
-O SolarTrack é uma solução completa de Business Intelligence (BI) e monitoramento para gestão de ativos fotovoltaicos. Projetado com foco em UX Corporativa, o sistema abandona interfaces genéricas em favor de um design limpo, vetorial e orientado a dados.
+✨ Funcionalidades
+🔋 Simulador de energia solar
+- Simulação horária de produção e consumo de energia.
+- Ajuste de parâmetros da simulação, como intensidade solar e consumo.
+- Visualização da relação entre produção, consumo e excedente.
+- Estimativas financeiras com parâmetros de tarifas e compensação.
+- Indicadores e análise de viabilidade.
+📊 Relatórios e análises
+- Indicadores de energia gerada, consumida e excedente.
+- Visualizações para análise do desempenho.
+- Comparativos e análises por período.
+- Exportação dos dados dos relatórios.
+📥 Exportação de dados
+A aplicação disponibiliza opções de exportação em diferentes formatos, incluindo:
+- CSV;
+- Excel;
+- JSON;
+- PDF.
+A disponibilidade de cada formato depende da página e das opções selecionadas na interface.
+🚨 Alertas e monitoramento
+- Análise de excedentes e períodos de déficit.
+- Classificação de alertas por nível de criticidade.
+- Histórico de alertas.
+- Recomendações relacionadas ao desempenho simulado.
+- Opções de notificação por e-mail, mediante configuração SMTP.
+👤 Usuários e configurações
+- Tela de autenticação do painel.
+- Cadastro e gerenciamento de usuários.
+- Configurações administrativas.
+- Opções de configuração de e-mail.
+- Visualização de logs e ferramentas de manutenção.
+🧰 Tecnologias utilizadas
+Tecnologia	Utilização
+Python	Linguagem principal
+Streamlit	Interface web e painel administrativo
+FastAPI	API REST
+Uvicorn	Servidor ASGI para executar a API
+SQLAlchemy	Mapeamento objeto-relacional
+SQLite	Banco de dados utilizado pela API
+Pandas e NumPy	Manipulação e geração de dados
+Plotly e Matplotlib	Gráficos e visualizações
+Streamlit Authenticator	Autenticação do painel
+Python-JOSE	Criação e validação de tokens JWT
+Passlib	Hash e verificação de senhas
+PyYAML	Leitura e gravação de configurações de usuários
+OpenPyXL e FPDF2	Exportação de planilhas e relatórios PDF
 
-Esta versão (v2.1 Enterprise) introduz uma arquitetura modular robusta, sistema de alertas em tempo real e relatórios financeiros detalhados (ROI, Payback, VPL).
 
-Funcionalidades Principais
-
-Interface & UX
-
-Design Vetorial: Ícones SVG nítidos e identidade visual coesa (Azul/Laranja).
-
-Navegação Intuitiva: Estrutura de sidebar limpa e navegação por cards.
-
-Responsividade: Layout adaptável (wide mode) para grandes telas de monitoramento.
-
-Módulos do Sistema
-
-Simulador de Produção
-
-Projeção energética baseada em irradiação e consumo.
-
-Análise financeira automática (Economia mensal/anual).
-
-Gestão de Acesso
-
-Controle de usuários com hash seguro (SHA-256).
-
-Painel administrativo para cadastro de equipe.
-
-Business Intelligence (BI)
-
-Dashboards interativos com Plotly.
-
-Heatmaps de eficiência e curvas de carga.
-
-Central de Monitoramento
-
-Detecção de anomalias (Déficits críticos).
-
-Log de incidentes auditável.
-
-Exportação de Dados
-
-Extração em múltiplos formatos: CSV, Excel, JSON e PDF.
-
-Tratamento automático de metadados.
-
-Configurações do Sistema
-
-Ajustes globais de tema, idioma e SMTP (E-mail).
-
-Logs de auditoria do sistema.
-
-Arquitetura do Projeto
-
-projeto_solar/
-├── backend/                 # API e Lógica de Negócios
-│   ├── main.py             # Ponto de entrada da API
-│   ├── models.py           # Modelos de dados (Schemas)
-│   └── auth.py             # Lógica de autenticação JWT
+📁 Estrutura do projeto
+projeto_solar_v2/
+├── backend/
+│   ├── auth.py                 # Hash de senhas e autenticação JWT
+│   ├── database.py             # Conexão e sessão do SQLite
+│   ├── main.py                 # Rotas da API FastAPI
+│   ├── models.py               # Modelos/tabelas do banco
+│   └── dados.db                # Banco SQLite (gerado/utilizado pela API)
 │
-├── painel_admin/           # Frontend (Streamlit)
-│   ├── Home.py             # Tela de Login e Dashboard Principal
-│   ├── .streamlit/         # Configurações de tema e UI
-│   │   └── config.toml
-│   │
-│   ├── pages/              # Módulos do Sistema
-│   │   ├── 1_Simulador.py  # Ferramenta de Simulação
-│   │   ├── 2_Cadastrar.py  # Gestão de Usuários
-│   │   ├── 3_Relatorios.py # BI e Analytics
-│   │   ├── 4_Exportacao.py # Central de Downloads
-│   │   ├── 5_Alertas.py    # Monitoramento de Saúde
-│   │   └── Ajustes.py      # Configurações Gerais
-│   │
-│   ├── shared.py           # Estilos CSS e funções globais
-│   ├── alertas.py          # Lógica do sistema de alertas
-│   ├── utils.py            # Utilitários de dados
-│   ├── notificacoes.py     # Sistema de notificações
-│   │
-│   ├── usuarios.yaml       # Banco de dados local de usuários (Hash)
-│   ├── configuracoes.json  # Preferências salvas
-│   └── logs/               # Registros de atividade
+├── painel_admin/
+│   ├── Home.py                 # Página inicial e autenticação
+│   ├── shared.py               # Funções compartilhadas de autenticação
+│   ├── utils.py                # Funções auxiliares e relatórios
+│   ├── alertas.py              # Regras e análise de alertas
+│   ├── email_utils.py          # Envio e teste de e-mails
+│   ├── notificacoes.py         # Notificações da interface
+│   ├── usuarios.yaml           # Configuração/credenciais dos usuários
+│   ├── reset_admin.py          # Utilitário administrativo
+│   ├── painel_admin/
+│   │   ├── configuracoes.json  # Configurações do painel
+│   │   └── logs/               # Registros da aplicação
+│   └── pages/
+│       ├── 1_Simulador.py
+│       ├── 2_Cadastrar_Usuario.py
+│       ├── 3_Relatorios.py
+│       ├── 4_Exportacao.py
+│       ├── 5_Alertas.py
+│       └── Ajustes.py
 │
-└── requirements.txt        # Lista de dependências
-
-
-Guia de Instalação
-
-Pré-requisitos
-
-Python 3.9 ou superior.
-
-Git.
-
-1. Clonar e Preparar
-
-git clone [https://github.com/SeuUsuario/projeto_solar.git](https://github.com/SeuUsuario/projeto_solar.git)
+├── requirements.txt            # Dependências Python
+├── tart_projeto.bat            # Inicialização no Windows
+└── README.md
+⚙️ Requisitos
+- Python instalado (o projeto foi desenvolvido/testado com Python 3.13 no ambiente enviado).
+- Git, caso queira clonar o repositório.
+- Windows para utilizar o arquivo .bat de inicialização automática. Em outros sistemas, os comandos podem ser executados manualmente.
+🚀 Instalação e execução
+1. Obter o projeto
+Clone o repositório ou baixe os arquivos do projeto:
+git clone https://github.com/ArissonSilva13/projeto_solar.git
 cd projeto_solar
-
-# Criar ambiente virtual (Recomendado)
+Se estiver utilizando o ZIP, extraia os arquivos e abra o terminal na pasta raiz do projeto.
+2. Criar o ambiente virtual
+Windows (PowerShell):
 python -m venv venv
-# Ativar (Windows): venv\Scripts\activate
-# Ativar (Linux/Mac): source venv/bin/activate
-
-
-2. Instalar Dependências
-
+.\venv\Scripts\Activate.ps1
+Linux/macOS:
+python3 -m venv venv
+source venv/bin/activate
+3. Instalar as dependências
+Com o ambiente virtual ativado:
+python -m pip install --upgrade pip
 pip install -r requirements.txt
+4. Iniciar a aplicação
+Há duas formas de executar o projeto.
+Opção A — Inicialização automática no Windows
+Na pasta raiz do projeto, execute:
+tart_projeto.bat
+O arquivo abre um terminal para a API e outro para o painel Streamlit.
+Opção B — Inicialização manual
+Abra dois terminais na raiz do projeto e ative o ambiente virtual em ambos.
+
+Terminal 1 — API FastAPI:
+cd backend
+uvicorn main:app --reload
+A API ficará disponível em:
+- API: http://127.0.0.1:8000
+- Documentação interativa: http://127.0.0.1:8000/docs
+Terminal 2 — Painel Streamlit:
+cd painel_admin
+streamlit run Home.py
+O painel ficará disponível em:
+- http://localhost:8501
+🔌 Endpoints disponíveis na API
+A API implementada em backend/main.py disponibiliza as seguintes rotas:
+Método	Rota	Descrição
+GET	/	Verifica se a API está ativa
+POST	/dados	Registra valores de energia gerada e consumida
+GET	/dados	Lista os registros de energia após validação do token
+POST	/cadastrar	Cadastra usuário na base da API
+POST	/login	Autentica usuário e retorna token JWT
 
 
-3. Iniciar o Sistema
+A documentação interativa pode ser acessada em http://127.0.0.1:8000/docs enquanto a API estiver em execução.
 
-streamlit run painel_admin/Home.py
-
-
-O painel será aberto em: http://localhost:8501
-
-Credenciais Iniciais
-
-Na primeira execução, se o arquivo usuarios.yaml não existir, você pode criar um usuário administrador através da aba "Solicitar Acesso" na tela de login.
-
-Stack Tecnológica
-
-Core: Python 3.10+
-
-Frontend: Streamlit Framework
-
-Analytics: Plotly Express & Graph Objects
-
-Data Processing: Pandas / NumPy
-
-Security: Streamlit-Authenticator
-
-Reports: OpenPyXL (Excel) / FPDF (PDF)
-
-© 2025 SolarTrack Systems. Desenvolvido para 
+Importante: o cadastro e o login da API utilizam a tabela de usuários do SQLite. O painel Streamlit também possui seu próprio fluxo de autenticação baseado no arquivo painel_admin/usuarios.yaml. Esses mecanismos estão implementados em componentes distintos.
+🗃️ Banco de dados
+A API utiliza SQLite, configurado em backend/database.py, com o arquivo dados.db. As tabelas são criadas pela aplicação a partir dos modelos definidos em backend/models.py:
+- dados_energia: registra data/hora, energia gerada e energia consumida.
+- usuarios: armazena e-mail e hash da senha dos usuários da API.
+O banco pode ser criado automaticamente quando a API é iniciada. Mantenha cópias de segurança dos dados importantes antes de realizar alterações.
+🔐 Cuidados de segurança antes de publicar ou implantar
+Antes de disponibilizar o sistema em um servidor ou repositório público:
+1. Não publique credenciais: revise usuarios.yaml, configuracoes.json, arquivos de banco de dados e logs antes de versioná-los.
+2. Altere os segredos padrão: a chave JWT e os parâmetros de cookie/autenticação devem ser transferidos para variáveis de ambiente ou mecanismo seguro de configuração.
+3. Use senhas fortes: substitua credenciais de demonstração e force a troca de senhas iniciais.
+4. Proteja o SMTP: não armazene senha de e-mail diretamente em arquivos versionados.
+5. Revise o .gitignore: confirme que banco de dados, ambientes virtuais, logs, arquivos .env e dados pessoais não serão enviados ao Git.
+6. Configure HTTPS e controles de acesso antes de expor a API ou o painel à internet.
+O arquivo .gitignore já contém regras para ignorar, entre outros itens, ambientes virtuais, arquivos de banco de dados, logs e arquivos .env. Ainda assim, revise o histórico do Git e os arquivos que serão enviados.
+🧪 Escopo atual e possíveis evoluções
+O projeto reúne uma interface de simulação e análise e uma API para cadastro, autenticação e armazenamento de registros de energia. Para uso operacional em uma instalação real, algumas evoluções possíveis são:
+- integrar inversores, medidores ou APIs de monitoramento para receber dados reais;
+- persistir no banco os dados utilizados pelo painel e pelos relatórios;
+- centralizar a autenticação do painel e da API;
+- parametrizar segredos e configurações por variáveis de ambiente;
+- adicionar testes automatizados e documentação dos fluxos;
+- implementar controle de permissões por perfil.
+👨‍💻 Desenvolvimento
+Projeto desenvolvido como solução de monitoramento e simulação de energia solar, com foco em visualização de dados, análise de desempenho e apoio à tomada de decisão.
+SolarTrack — Monitoramento, simulação e análise de energia solar.
